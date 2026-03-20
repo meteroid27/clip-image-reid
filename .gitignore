@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# Environments
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Datasets and training artifacts
+data/
+Market-1501-v15.09.15/
+weights/
+checkpoints/
+*.pth
+*.pt
+*.ckpt
+
+# Logs
+*.log
