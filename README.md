@@ -9,7 +9,7 @@ Image-only person re-identification using CLIP ViT-B/16 with learnable prompt to
 - Losses: CrossEntropy (ID) + Triplet + Image-Text Contrastive (ITC)
 - Sampler: RandomIdentitySampler (4 instances per identity)
 - Dataset: Market-1501
-- Reported result: **94.21% Rank-1**, **87.94% mAP**
+- Reported result: **94.48% Rank-1**, **87.16% mAP**
 
 ## Repository Structure
 
