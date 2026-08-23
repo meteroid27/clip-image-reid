@@ -52,6 +52,7 @@ python image_reid_train.py
 ```bash
 python image_reid_train.py --eval --checkpoint weights/best_model.pth
 ```
+*(If the local file `weights/best_model.pth` is not found, the script will automatically download the pre-trained weights from Hugging Face: `prasish17/clip-image-query`)*
 
 ## Visual Retrieval
 

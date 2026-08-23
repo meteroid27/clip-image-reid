@@ -615,6 +615,17 @@ def evaluate(checkpoint_path, data_root=None, visualize=False):
     gallery_loader = DataLoader(gallery_set, batch_size=128, shuffle=False, num_workers=4)
 
     model = CLIPReID_Prompt(num_classes=751, n_ctx=CFG['n_ctx'])
+    
+    if not os.path.exists(checkpoint_path):
+        try:
+            print(f"Checkpoint not found locally at {checkpoint_path}.")
+            print("Attempting to download from Hugging Face Hub (prasish17/clip-image-query)...")
+            from huggingface_hub import hf_hub_download
+            checkpoint_path = hf_hub_download(repo_id="prasish17/clip-image-query", filename="best_model_image.pth")
+        except Exception as e:
+            print(f"Hugging Face download failed: {e}")
+            raise FileNotFoundError(f"Checkpoint not found and HF download failed: {checkpoint_path}")
+    
     ckpt  = torch.load(checkpoint_path, map_location=CFG['device'])
     ckpt  = {k.replace('module.', ''): v for k, v in ckpt.items()}
     model.load_state_dict(ckpt)
